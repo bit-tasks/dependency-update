@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'SemVer version to release (leave empty to use package.json version)'
+        required: false
+        type: string
+      move_major_tag:
+        description: 'Atomically move floating major tag (e.g. v2) to this release'
+        required: false
+        type: boolean
+        default: true
+      make_latest:
+        description: 'Mark the GitHub Release as Latest'
+        required: false
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  release:
+    uses: bit-tasks/.github/.github/workflows/release-action.yml@17de1979ab032b4e999847c0ddd42eb87de827dc # v1.0.0
+    permissions:
+      contents: write
+    with:
+      version: ${{ inputs.version }}
+      move-major-tag: ${{ inputs.move_major_tag }}
+      make-latest: ${{ inputs.make_latest }}
