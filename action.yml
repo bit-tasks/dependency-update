@@ -7,6 +7,10 @@ inputs:
   ws-dir:
     description: 'Workspace json file directory path'
     required: false
+  upload-bit-log:
+    description: "Upload Bit debug log as a GitHub Actions artifact"
+    required: false
+    default: 'false'
   allow:
     description: "Allow different types of dependencies. Values 'all', 'external-dependencies', 'workspace-components', 'envs'"
     required: false
@@ -34,5 +38,5 @@ inputs:
     required: false
     defaults: 'main'
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'
